@@ -28,6 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     "expo-router",
+    ["expo-build-properties", { "android": { "kotlinVersion": "1.9.25" } }],
     "expo-font",
     "expo-secure-store",
     [

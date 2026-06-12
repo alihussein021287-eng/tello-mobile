@@ -57,6 +57,8 @@ export default function RootLayout() {
           <Tabs.Screen name="orders/[id]"         options={{ href: null }} />
           <Tabs.Screen name="wishlist/index"      options={{ href: null }} />
           <Tabs.Screen name="ai/index"            options={{ href: null }} />
+          <Tabs.Screen name="vendor/index"        options={{ href: null }} />
+          <Tabs.Screen name="admin/index"         options={{ href: null }} />
         </Tabs>
         <Toast />
       </QueryClientProvider>
