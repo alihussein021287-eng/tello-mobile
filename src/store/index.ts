@@ -24,8 +24,14 @@ export const useAuthStore = create<AuthStore>()(
     (set, get) => ({
       user: null,
       token: null,
-      setAuth: (user, token) => set({ user, token }),
-      clearAuth: () => set({ user: null, token: null }),
+      setAuth: (user, token) => {
+        set({ user, token })
+        if (token) SecureStore.setItemAsync("tello_token", token).catch(() => {})
+      },
+      clearAuth: () => {
+        set({ user: null, token: null })
+        SecureStore.deleteItemAsync("tello_token").catch(() => {})
+      },
       isLoggedIn: () => !!get().token,
     }),
     {

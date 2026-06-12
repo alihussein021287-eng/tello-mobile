@@ -102,10 +102,10 @@ export default function AccountScreen() {
             ))}
 
             {/* Vendor Dashboard */}
-            {(user.role === "VENDOR" || user.role === "ADMIN") && (
+            {user.role === "VENDOR" && (
               <TouchableOpacity
                 style={[styles.menuItem, { backgroundColor: `${Colors.primary}10` }]}
-                onPress={() => router.push("/vendor/dashboard" as any)}
+                onPress={() => router.push("/vendor" as any)}
                 activeOpacity={0.7}
               >
                 <View style={[styles.menuIcon, { backgroundColor: `${Colors.primary}20` }]}>
@@ -113,6 +113,19 @@ export default function AccountScreen() {
                 </View>
                 <Text style={[styles.menuLabel, { color: Colors.primary }]}>داشبورد البائع</Text>
                 <ChevronLeft size={16} color={Colors.primary} />
+              </TouchableOpacity>
+            )}
+            {user.role === "ADMIN" && (
+              <TouchableOpacity
+                style={[styles.menuItem, { backgroundColor: "#7c3aed10" }]}
+                onPress={() => router.push("/admin" as any)}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.menuIcon, { backgroundColor: "#7c3aed20" }]}>
+                  <User size={18} color="#7c3aed" />
+                </View>
+                <Text style={[styles.menuLabel, { color: "#7c3aed" }]}>لوحة التحكم 👑</Text>
+                <ChevronLeft size={16} color="#7c3aed" />
               </TouchableOpacity>
             )}
           </View>

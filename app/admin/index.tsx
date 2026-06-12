@@ -17,6 +17,7 @@ export default function AdminDashboard() {
     queryKey: ["admin-stats"],
     queryFn: () => api.get("/api/admin/stats").then(r => r.data),
     enabled: isLoggedIn() && user?.role === "ADMIN",
+    retry: 2,
   })
 
   const { data: ordersData } = useQuery({
